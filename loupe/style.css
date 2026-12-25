@@ -1,0 +1,52 @@
+@font-face{font-family:Fell;src:url(fonts/imfell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;src:url(fonts/imfell-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--ink:#2b2521;--paper:#f8f1e2;--card:#fdf9f0;--red:#b23a22;--teal:#2f6f6c;--wob:255px 18px 225px 16px/16px 225px 18px 255px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.45 Fell,"Iowan Old Style",Georgia,serif}
+a{color:var(--red);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{width:min(100% - 40px,1060px);margin:0 auto}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav .home{gap:12px;font-size:28px}
+nav .home img{width:44px;height:44px;border-radius:10px}
+nav span{display:flex;gap:20px}
+nav span a{text-decoration:underline}
+
+/* the front page: one place, closer and closer */
+.front{background:#c94c32;color:var(--card)}
+.front h1{font-size:clamp(46px,9.5vw,104px);max-width:11ch;padding:18px 0 14px}
+.front p{font-size:clamp(20px,2.4vw,25px);max-width:32ch;margin:0;padding-bottom:36px}
+.closer{list-style:none;margin:0;padding:0 0 56px;display:grid;gap:28px;justify-items:center}
+.closer li{display:grid;justify-items:center;gap:14px;font-size:21px;text-align:center}
+.closer img{display:block;border-radius:50%;border:9px solid var(--ink);box-shadow:0 0 0 5px var(--card);background:var(--paper);aspect-ratio:1;height:auto;width:min(100%,var(--d))}
+.closer li:nth-child(1){--d:190px}.closer li:nth-child(2){--d:250px}.closer li:nth-child(3){--d:320px}
+@media(min-width:820px){.closer{grid-template-columns:3fr 4fr 5.2fr;align-items:end;gap:40px}.closer li:nth-child(n){--d:100%}}
+
+.about{padding:64px 0 20px;display:grid;gap:36px 64px}
+.about h2{font-size:32px;margin-bottom:8px}
+.about p{margin:0;max-width:44ch}
+@media(min-width:760px){.about{grid-template-columns:1fr 1fr}}
+
+/* the pages you read */
+main.read{width:min(100% - 40px,660px);margin:0 auto;padding:20px 0 40px}
+.read h1{font-size:clamp(40px,9vw,60px);margin-bottom:10px}
+.read .date{font-style:italic;margin:0 0 30px}
+.read h2{font-size:29px;margin:38px 0 8px}
+.read p,.read ul{margin:0 0 14px}
+.read li{margin-bottom:8px}
+.short{background:var(--card);border:1.6px solid var(--ink);border-radius:var(--wob);box-shadow:2px 3px 0 rgba(43,37,33,.22);padding:18px 22px 20px;font-size:22px;margin:0 0 30px}
+.short p:last-child{margin:0}
+.mail{font-size:clamp(21px,5.6vw,27px);overflow-wrap:anywhere;display:inline-block;padding:8px 0}
+details{border-top:1.6px solid var(--ink)}
+details:last-of-type{border-bottom:1.6px solid var(--ink)}
+summary{cursor:pointer;font-size:23px;line-height:1.2;padding:14px 0}
+details p{padding-bottom:6px}
+
+footer{border-top:1.6px solid var(--ink);margin-top:48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:18px 0 34px;font-size:18px}
+footer a{color:inherit;min-height:44px;display:inline-flex;align-items:center}
+footer span{margin-left:auto}
